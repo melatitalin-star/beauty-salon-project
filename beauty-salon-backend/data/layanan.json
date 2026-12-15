@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1734200001001",
+    "nama_layanan": "Hair Spa & Creambath",
+    "kategori": "Perawatan Rambut",
+    "deskripsi": "Perawatan menutrisi rambut dan pijat relaksasi kulit kepala untuk mengurangi rambut kering dan kusut.",
+    "harga": 120000,
+    "durasi": 60,
+    "status": "Aktif",
+    "createdAt": "2026-12-15T08:00:00.000Z",
+    "updatedAt": "2026-12-15T08:00:00.000Z"
+  },
+  {
+    "id": "1734200001002",
+    "nama_layanan": "Glow Facial Treatment",
+    "kategori": "Perawatan Wajah",
+    "deskripsi": "Pembersihan pori mendalam, eksfoliasi lembut, dan masker pencerah untuk kulit tampak segar.",
+    "harga": 185000,
+    "durasi": 75,
+    "status": "Aktif",
+    "createdAt": "2026-12-15T08:05:00.000Z",
+    "updatedAt": "2026-12-15T08:05:00.000Z"
+  },
+  {
+    "id": "1734200001003",
+    "nama_layanan": "Nail Gel Manicure",
+    "kategori": "Kuku & Tangan",
+    "deskripsi": "Perapihan kutikula, pembentukan kuku, dan aplikasi cat gel tahan lama dengan pilihan warna lembut.",
+    "harga": 95000,
+    "durasi": 45,
+    "status": "Aktif",
+    "createdAt": "2026-12-15T08:10:00.000Z",
+    "updatedAt": "2026-12-15T08:10:00.000Z"
+  }
+]

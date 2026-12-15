@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Beauty Salon",
+    "slug": "beauty-salon",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F5EFFB"
+    },
+    "android": {
+      "package": "com.example.beautysalon"
+    }
+  }
+}

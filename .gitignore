@@ -1,0 +1,5 @@
+﻿node_modules/
+beauty-salon-backend/node_modules/
+beauty-salon-mobile/node_modules/
+beauty-salon-mobile/.expo/
+.env
