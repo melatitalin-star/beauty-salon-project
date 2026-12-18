@@ -145,4 +145,101 @@ app.post("/api/layanan", async (req, res, next) => {
       deskripsi: req.body.deskripsi.trim(),
       harga: Number(req.body.harga),
       durasi: Number(req.body.durasi),
-      status: req.body.status === "Nonaktif"
+      status: req.body.status === "Nonaktif" ? "Nonaktif" : "Aktif",
+      created_at: now
+    };
+
+    const { data, error: insertError } = await supabase
+      .from("layanan")
+      .insert([item])
+      .select()
+      .single();
+
+    if (insertError) throw insertError;
+
+    res.status(201).json({
+      status: "success",
+      message: "Layanan berhasil ditambahkan.",
+      data
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PUT
+app.put("/api/layanan/:id", async (req, res, next) => {
+  try {
+    const error = validasi(req.body);
+    if (error) {
+      return res.status(400).json({ status: "error", message: error });
+    }
+
+    const updatedFields = {
+      nama_layanan: req.body.nama_layanan.trim(),
+      kategori: req.body.kategori.trim(),
+      deskripsi: req.body.deskripsi.trim(),
+      harga: Number(req.body.harga),
+      durasi: Number(req.body.durasi),
+      status: req.body.status === "Nonaktif" ? "Nonaktif" : "Aktif"
+    };
+
+    const { data, error: updateError } = await supabase
+      .from("layanan")
+      .update(updatedFields)
+      .eq("id", String(req.params.id))
+      .select()
+      .maybeSingle();
+
+    if (updateError) throw updateError;
+    if (!data) {
+      return res.status(404).json({ status: "error", message: "Layanan tidak ditemukan." });
+    }
+
+    res.status(200).json({
+      status: "success",
+      message: "Layanan berhasil diperbarui.",
+      data
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE
+app.delete("/api/layanan/:id", async (req, res, next) => {
+  try {
+    const { data, error: deleteError } = await supabase
+      .from("layanan")
+      .delete()
+      .eq("id", String(req.params.id))
+      .select()
+      .maybeSingle();
+
+    if (deleteError) throw deleteError;
+    if (!data) {
+      return res.status(404).json({ status: "error", message: "Layanan tidak ditemukan." });
+    }
+
+    res.status(200).json({
+      status: "success",
+      message: "Layanan berhasil dihapus.",
+      data
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Penanganan JSON tidak valid & error tak terduga
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ status: "error", message: "Format JSON pada request tidak valid." });
+  }
+  console.error(err);
+  res.status(500).json({ status: "error", message: err.message || "Terjadi kesalahan pada server." });
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend Beauty Salon berjalan di http://localhost:${PORT}`);
+});
